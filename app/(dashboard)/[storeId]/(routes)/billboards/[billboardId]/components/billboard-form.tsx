@@ -27,7 +27,7 @@ import ImageUpload from "@/components/ui/image-upload"
 
 const formSchema = z.object({
   label: z.string().min(1),
-  imageUrl: z.string().min(1),
+  imageUrl: z.string().min(1).nullable(),
 });
 
 type BillboardFormValues = z.infer<typeof formSchema>
@@ -54,7 +54,7 @@ export const BillboardForm: React.FC<BillboardFormProps> = ({
     resolver: zodResolver(formSchema),
     defaultValues: initialData || {
       label: '',
-      imageUrl: ''
+      imageUrl: '',
     }
   });
 

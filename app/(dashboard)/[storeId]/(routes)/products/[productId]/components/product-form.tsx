@@ -69,11 +69,11 @@ export const ProductForm: React.FC<ProductFormProps> = ({
 
   const defaultValues = initialData ? {
     ...initialData,
-    price: parseFloat(String(initialData?.price)),
+    price: parseFloat(Number(initialData?.price)),
   } : {
     name: '',
     images: [],
-    price: 0,
+    price: '',
     categoryId: '',
     colorId: '',
     sizeId: '',
