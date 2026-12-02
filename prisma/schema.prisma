@@ -94,8 +94,8 @@ model OrderItem {
   id              String    @id @default(uuid()) @map("_id")
   orderId   String  // Foreign Key to Order
   order     Order   @relation(fields: [orderId], references: [id])
-  productId String  // Foreign Key to Product
-  product   Product @relation(fields: [productId], references: [id])
+  productId String? // Foreign Key to Product; optional: the product may have been deleted
+  product   Product? @relation(fields: [productId], references: [id])
 
   @@index([orderId])
   @@index([productId])

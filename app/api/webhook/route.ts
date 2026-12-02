@@ -51,7 +51,9 @@ export async function POST(req: Request) {
       }
     });
 
-    const productIds = order.orderItems.map((orderItem) => orderItem.productId);
+    const productIds = order.orderItems
+      .map((orderItem) => orderItem.productId)
+      .filter((id): id is string => id !== null); // productId is null when the product was deleted
 
     await prismadb.product.updateMany({
       where: {
