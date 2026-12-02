@@ -28,17 +28,24 @@ const OrdersPage = async ({
     }
   });
 
-  const formattedOrders: OrderColumn[] = orders.map((item) => ({
-    id: item.id,
-    phone: item.phone,
-    address: item.address,
-    products: item.orderItems.map((orderItem) => orderItem.product?.name ?? '(deleted product)').join(', '),
-    totalPrice: formatter.format(item.orderItems.reduce((total, item) => {
-      return total + Number(item.product?.price ?? 0)
-    }, 0)),
-    isPaid: item.isPaid,
-    createdAt: format(item.createdAt, 'MMMM do, yyyy'),
-  }));
+  // Items whose product was deleted have nothing to show: skip them, and skip orders left with no items.
+  const formattedOrders: OrderColumn[] = orders
+    .map((order) => ({
+      ...order,
+      orderItems: order.orderItems.filter((orderItem) => orderItem.product),
+    }))
+    .filter((order) => order.orderItems.length > 0)
+    .map((item) => ({
+      id: item.id,
+      phone: item.phone,
+      address: item.address,
+      products: item.orderItems.map((orderItem) => orderItem.product!.name).join(', '),
+      totalPrice: formatter.format(item.orderItems.reduce((total, item) => {
+        return total + Number(item.product!.price)
+      }, 0)),
+      isPaid: item.isPaid,
+      createdAt: format(item.createdAt, 'MMMM do, yyyy'),
+    }));
 
   return (
     <div className="flex-col">
